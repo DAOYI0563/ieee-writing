@@ -1,0 +1,8 @@
+# IEEE Xplore full-text copies and OCR conversions are local research material.
+corpus/communications/pdf/
+corpus/communications/markdown/
+
+# Local tool and editor files.
+.DS_Store
+*.swp
+*.tmp
