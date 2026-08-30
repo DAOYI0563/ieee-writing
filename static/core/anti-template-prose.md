@@ -110,3 +110,121 @@ sample counts, dataset/workload names, baselines, protocols, qualifiers,
 citations, formulas, table/figure content, failure cases, and disclosures. If a
 clearer sentence would alter one of these, stop and flag the conflict instead of
 choosing a stylistic rewrite.
+
+
+## Over-defensiveness controls
+
+The preceding rules explain what to remove and what to keep. This section
+turns the removal principle into an executable discipline. It targets a
+recurrent failure pattern in AI-assisted technical writing: the model adds
+hedges, exceptions, and disclaimers without new information, and so averages
+its caution across the entire manuscript, the introduction, every evaluation
+paragraph, and the conclusion.
+
+The aim is not to strip necessary qualification. The aim is to keep the right
+qualification, in the right place, at the right frequency.
+
+### Fact-boundary test for every qualifier
+
+For each remaining hedge, disclaimer, or qualifier, ask:
+
+> If I delete this qualifier, does the claim's fact boundary change?
+
+- If the boundary changes, keep the qualifier. It is doing real work.
+- If the boundary does not change, the qualifier is a repeated insurance
+  layer. Delete it.
+- If the boundary is uncertain, state the exact condition that would change
+  it. A vague `may`, `might`, or `potentially` without a stated condition is
+  not a fact boundary; it is a hedge.
+
+Apply this test at three levels: full manuscript, every section, every
+paragraph. The test is independent of the word count and sentence length.
+
+### Claim-tier policy
+
+Assign every central claim to one of three tiers and apply the matching rule.
+
+| Tier | Definition | Rule |
+| --- | --- | --- |
+| Direct evidence | The claim is supported by a named dataset, comparison, metric, and protocol that the paper displays. | Use a direct statement. No `may`, `might`, `suggests`, or `appears to` unless the verb is required by the displayed evidence. |
+| Mechanism interpretation | The claim explains why a measured difference occurs through a proposed design, model, or derivation. | Permit at most one qualifier per paragraph, attached to the mechanism, not to the measured result. |
+| Extrapolation | The claim extends the result beyond the tested setting: another domain, scale, population, hardware, or workload. | Move the qualifier and the named condition to a single `Limitations` paragraph or section. Do not repeat it inline. |
+
+If a claim does not fit any tier, the manuscript needs more evidence before the
+claim can be written. Mark `[Evidence needed: ...]` and stop.
+
+### One-qualifier-per-paragraph rule
+
+Within any evaluation paragraph, at most one qualifying phrase may remain. Two
+qualifiers that name the same condition are one qualifier expressed twice. They
+must collapse to a single, more precise phrase, or one of them must move to
+`Limitations`. This rule applies in the body, not in the `Limitations` section
+itself, which is allowed to enumerate.
+
+The rule prohibits stacks such as `may possibly suggest that under certain
+conditions it could potentially improve ...`. Such stacks signal that the
+author is hiding a missing boundary rather than naming it.
+
+### Limitations in one place
+
+State each material limitation once, in a designated location: a `Limitations`
+paragraph, the `Discussion` section, the conclusion, or the venue-required
+`Limitations` heading. Cross-references from the body to that location use a
+short noun phrase such as `see Limitations` or `as discussed in Limitations`.
+The body does not re-state the limitation.
+
+This rule is structural. It is not enough to delete redundant hedges; the
+remaining material limitations must be consolidated, not scattered.
+
+### Edit-only pass
+
+When a draft is complete, run a separate edit pass with these constraints:
+
+- Only delete. Do not add arguments, claims, citations, or examples.
+- Do not re-justify. Do not rephrase a remaining sentence unless the rephrase
+  is required to remove a stacked qualifier or hedge.
+- Do not soften. Do not strengthen. Preserve the original statement strength
+  exactly as the author already approved it.
+- Return a change list with at most 5 entries. Each entry states: location,
+  removed text (short quote), and reason (which fact-boundary test it failed).
+
+The edit pass is the only place where the model is allowed to remove
+qualifiers that the generation pass produced. The generation pass is not
+allowed to remove qualifiers the author supplied.
+
+### Working examples
+
+Stacked hedges, before and after.
+
+- Before: `The results may potentially suggest that, under certain
+  conditions, the proposed method could possibly improve robustness to a
+  limited extent.`
+- After: `On the test set, the method improved robustness (Table 2). General
+  conditions under which the improvement holds are in Limitations.`
+
+Defensive disclaimer replacing an argument, before and after.
+
+- Before: `It should be noted that the evaluation is limited, and therefore
+  the contribution may have limited practical significance, though further
+  work is needed to confirm this.`
+- After: `Evaluation covers indoor workloads. Outdoor interference is left
+  to future work (see Limitations).`
+
+Both rewrites preserve the fact boundary of the original. The first removes
+four stacked hedges and one sentence that named no condition. The second
+turns a self-discrediting disclaimer into a positive description of the
+tested scope and a precise open condition.
+
+### Self-check checklist for an over-defensiveness pass
+
+1. Every remaining qualifier in the body survives the fact-boundary test.
+2. Every paragraph in the body contains at most one qualifier.
+3. Every material limitation is stated once, in the designated location, and
+   is cross-referenced, not re-stated, from the body.
+4. The generation pass did not delete author-supplied qualifiers. The edit
+   pass did not add qualifiers, claims, or citations.
+5. The change list returned by the edit pass is no more than 5 entries, each
+   with a location, a short removed-text quote, and a fact-boundary reason.
+
+If any item fails, the manuscript fails the pass and is returned for revision
+before the standard anti-template and preflight checks.
