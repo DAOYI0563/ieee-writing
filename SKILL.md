@@ -1,5 +1,5 @@
 ---
-name: ieee-skills
+name: ieee-writing
 description: Draft, restructure, polish, review, or prepare IEEE-style engineering and computing manuscripts from author-provided claims, experiments, figures, code notes, and references. Uses evidence-preserving controls against generic AI prose for IEEE Transactions, journals, conferences, and letters; abstracts, introductions, related work, methods, algorithms, systems, results, discussions, conclusions, IEEE numbered citations, reproducibility statements, or pre-submission checks. Trigger on IEEE paper writing, IEEE manuscript, IEEE format, IEEE citation, Transactions paper, conference paper, engineering-paper polish, 去AI味, 工程论文写作, IEEE论文, or IEEE投稿.
 ---
 

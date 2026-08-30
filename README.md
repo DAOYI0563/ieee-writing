@@ -1,6 +1,6 @@
-# ieee-skills
+# ieee-writing
 
-`ieee-skills` is a standalone, agent-readable skill package for drafting and
+`ieee-writing` is a standalone, agent-readable skill package for drafting and
 reviewing IEEE-style technical manuscripts. It is designed for engineering and
 computing research papers, including Transactions/journal, conference, and
 letters submissions.
@@ -33,23 +33,23 @@ Install or point an agent's skill path at this folder, then request work in
 natural language, for example:
 
 ```text
-Use ieee-skills to turn these experiment tables and method notes into an IEEE
+Use ieee-writing to turn these experiment tables and method notes into an IEEE
 Transactions Results and Discussion section. The target is IEEE T-PAMI.
 ```
 
 ```text
-Use ieee-skills to review this conference paper for claim-evidence gaps,
+Use ieee-writing to review this conference paper for claim-evidence gaps,
 baseline fairness, IEEE citation order, reproducibility details, and page-budget
 compression opportunities.
 ```
 
 ```text
-Use ieee-skills to translate these Chinese algorithm notes into an IEEE-style
+Use ieee-writing to translate these Chinese algorithm notes into an IEEE-style
 Method and Evaluation section without inventing experiments.
 ```
 
 ```text
-Use ieee-skills to remove template-like AI phrasing from this IEEE manuscript.
+Use ieee-writing to remove template-like AI phrasing from this IEEE manuscript.
 Keep every result, qualifier, citation, equation, table, and limitation intact;
 return a claim-evidence-limit table and source-comparison status.
 ```
