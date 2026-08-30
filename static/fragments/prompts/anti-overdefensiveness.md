@@ -195,3 +195,168 @@ The templates are not a substitute for the `stance.md` intake, the
 `workflow.md` plan, the `evidence-discipline.md` ladder, or the
 `reference-style.md` rules. They are the prose discipline that sits on top of
 all four.
+
+
+---
+
+## Template D: defensive-writing audit pass
+
+For a high-signal audit of a complete draft, a section, or a paragraph
+that already passed the fact-boundary test. The pass produces a per-sentence
+audit table, a paper-level pattern summary, and a list of necessary
+caveats to preserve. It does not propose a paper-level score, on purpose:
+this skill refuses AI-detector readings.
+
+```text
+# Task
+Audit the following text for defensive writing. Use the D1–D14 taxonomy
+in `static/core/anti-template-prose.md`. For every match, decide whether
+the sentence is `NECESSARY_CAVEAT`, `DEFENSIVE`, `MIXED`, or `CLEAN`
+using the five-question test, and assign a severity of `Critical`,
+`Major`, or `Minor`. Do not score novelty, do not judge technical
+correctness except as needed to decide whether a caveat is necessary,
+and do not increase the strength of any claim beyond the available
+evidence.
+
+# Evidence boundary
+- The contribution, evidence plan, terminology, and section architecture
+  are already approved by the author. The manuscript is the source of
+  truth. The author-supplied qualifiers and citations must remain unless
+  they fail the five-question test.
+
+# Avoid
+- Adding claims, citations, examples, or qualifiers.
+- Softening or strengthening a statement beyond the source.
+- Replacing a necessary caveat with a stronger claim.
+- Returning a paper-level defensiveness number. Severity is per
+  sentence only.
+
+# Output
+Return the following, in this order.
+
+1. **Audit table** with one row per match. Columns, in order:
+   - Location (section and paragraph, or sentence number);
+   - Original (a short verbatim quote, under 25 words);
+   - Type (D1, D2, ..., D14, or `none`);
+   - Severity (`Critical`, `Major`, `Minor`, or `n/a`);
+   - Necessity (`NECESSARY_CAVEAT`, `DEFENSIVE`, `MIXED`, or `CLEAN`);
+   - Why defensive (one sentence, citing the five-question test);
+   - Likely reviewer reaction (one sentence);
+   - Action (`delete`, `rewrite`, `move-to-Limitations`, `preserve`);
+   - Rewrite (a single concrete rewrite, or `n/a` for `preserve`).
+2. **Paper-level patterns.** A short prose list of the recurring D-classes
+   and the locations where they cluster. Do not assign a score.
+3. **Highest-priority removals.** The 3 to 10 edits most likely to improve
+   reviewer perception, ordered by impact.
+4. **Necessary caveats to preserve.** A short list of caveats that must
+   remain, with the location and the five-question reason.
+5. **Repeated phrase audit.** A short list of any defensive phrase
+   counted more than once in the text.
+
+# Self-check
+- The audit table contains one row per D-class match, no more, no less.
+- Every row has all nine columns filled.
+- No row suggests strengthening a claim beyond the available evidence.
+- The paper-level patterns section does not include a numeric score.
+
+# Source material
+<paste the text to audit, or paste the section under review>
+```
+
+This template runs after the fact-boundary pass and the one-qualifier
+rule have already been applied. The audit pass is detection only; the
+edit-only pass in Template C does the actual rewriting.
+
+---
+
+## Template E: decision-priority pass for unfavorable material
+
+For a section that contains an unfavorable result, a missing comparison, a
+weakness the manuscript cannot ignore, or material the author is unsure
+how to position. The pass applies a fixed priority order, so the editor
+chooses the most defensible transformation before resorting to a stated
+weakness.
+
+The priority order is taken from the Worigin0314 `academic-defensive-writing-auditor`
+and the Adkid-Zephyr `anti-defensive-writing-Skill` patterns, adapted to
+this skill's evidence-first stance: reframe before stating, narrow before
+disclosing.
+
+```text
+# Task
+The following section contains material that is not in the manuscript's
+favor. Apply the seven-step decision order below. For each step, state
+whether the step applies and what changes. Stop at the first step that
+fully removes the defensiveness; do not apply later steps once the
+section is no longer defensive.
+
+# Decision order
+1. **Delete.** If the material is not required to support a central
+   claim, delete it.
+2. **Narrow the claim.** If the material undermines a claim that the
+   evidence does not firmly support, narrow the claim so the material
+   no longer collides with it.
+3. **Switch evaluation dimension.** If the material reflects a different
+   goal, scenario, or constraint than the manuscript's main comparison,
+   re-frame the result in that frame instead of head-on with the main
+   comparison.
+4. **Explain as a trade-off.** If the material reflects a real
+   engineering trade-off, state the trade-off once in technical terms
+   (cost, latency, memory, coverage) and move the explanation to
+   `Limitations`.
+5. **Reorganize.** If the material distracts from the main line, move
+   it to the appendix, the supplement, or a repository log, and
+   cross-reference it from the main text.
+6. **Redefine the story.** If the material contradicts the manuscript's
+   central narrative, redefine the problem and the contribution so the
+   material no longer carries the central claim. This step is a
+   structural change; it must be approved by the author before
+   rewriting the section.
+7. **State plainly.** If the material is unavoidable and truly affects
+   the core conclusion, state it once, in a single sentence, in
+   `Limitations`, with the specific condition named.
+
+# Evidence boundary
+- The author-supplied evidence, protocol, and measurements are the
+  source of truth.
+- A claim can be narrowed only when the narrower claim is still
+  supported by the same evidence.
+- The trade-off explanation in step 4 must be tied to a measurement or
+  a protocol fact, not a speculation.
+
+# Avoid
+- Restating the unfavorable material as a self-discrediting disclaimer.
+- Adding a new claim, citation, or comparison to defend the material.
+- Using steps 1 to 5 in a way that hides a material limitation; step 7
+  is the only path that allows the limitation to remain in the text.
+- Using step 6 without author approval.
+
+# Output
+Return, in this order:
+1. **Decision log.** A numbered list of the steps applied, with one
+   sentence each: what the step changed, and why the editor stopped.
+2. **Revised section.** The section as it stands after the applied
+   steps, with all changes marked `[ADDED]`, `[REMOVED]`, `[MOVED]`.
+3. **Open question for the author.** If step 6 is required, the
+   decision log returns the section unchanged and a single open
+   question for the author to confirm the new story before the
+   section is rewritten.
+
+# Self-check
+- The decision log stops at the first step that fully removes the
+  defensiveness. No later step is applied after a stop.
+- The revised section marks every change with `[ADDED]`, `[REMOVED]`,
+  or `[MOVED]`. No unmarked changes appear.
+- No claim has been strengthened beyond the available evidence.
+- If step 7 was reached, the limitation appears once, in a single
+  sentence, in `Limitations`, with the condition named.
+
+# Source material
+<paste the section that contains the unfavorable material, and a short
+note from the author on what they want to keep>
+```
+
+This template is used when the manuscript contains a real problem the
+author has not yet decided how to handle. The pass never invents a
+defense. The pass either removes the problem through a re-frame or
+moves the problem to a single named location.

@@ -97,3 +97,57 @@ manuscript returns for a revision pass before the standard preflight.
 When all items tick, the manuscript proceeds to the standard preflight
 sections above. The over-defensiveness pass is logged in the deliverable
 under `Technical checks`, per `static/core/output-format.md`.
+
+## Pre-submission self-check (do not hand the reviewer a knife)
+
+This checklist runs after the over-defensiveness self-check above and
+before the standard preflight sections. It is adapted from the
+Adkid-Zephyr `anti-defensive-writing` 8-question list, rewritten in
+evidence-first terms so it does not push the author toward "organize
+around strengths" framing. The questions are not rhetorical; each one
+is a possible review question that the manuscript itself can either
+answer or close.
+
+Tick each item only when the answer is no. If any item is yes, the
+manuscript returns for a revision pass before the standard preflight.
+
+- **Responsibility expansion.** Does any sentence quietly expand the
+  responsibility the paper must carry, by claiming generality,
+  universality, optimality, or a guarantee that the evidence does not
+  support? If yes, narrow the claim to the tested condition.
+- **Question nobody asked.** Does the manuscript raise a question or
+  concern that no related work, no reviewer comment, and no
+  reproducibility standard required? If yes, delete the question. The
+  manuscript is not responsible for arguments the field has not
+  asked it to address.
+- **Local as universal.** Does any sentence describe a local
+  observation (a single dataset, a single operating point, a single
+  subgroup) as a universal flaw of the method or of competing
+  methods? If yes, scope the observation to the local condition.
+- **Negative judgment broader than the evidence.** Does any sentence
+  use a negative judgment (`weak`, `limited`, `insufficient`,
+  `inadequate`) that is broader than the displayed evidence supports?
+  If yes, replace the judgment with the measurement or the protocol
+  fact.
+- **Process narration.** Does any passage unfold as `we first did X,
+  then tried Y, Z failed`? If yes, replace with the final standing
+  logic: `the problem matters because ...; existing methods fall
+  short because ...; we provide ...; the evidence shows ...`.
+- **Wrong battlefield.** Is a non-leading metric set as the main
+  comparison axis, so the manuscript appears to lose on its own
+  chosen ground? If yes, switch the comparison frame to the dimension
+  the manuscript actually wins, or narrow the claim so the
+  comparison is no longer required.
+- **Abstract opening.** In the first five sentences of the abstract,
+  are both the problem and the contribution present, and is the
+  strongest result stated? If no, rewrite the opening. An abstract
+  that opens with implementation detail, process, or background has
+  not yet earned the right to be read.
+- **Conclusion self-negation.** Does the conclusion smuggle a fresh
+  self-negation, an expanded limitation, or a new `future work`
+  sentence that names no condition, no claim, and no next validation?
+  If yes, delete. The conclusion reinforces the takeaway; it does
+  not introduce a new defensive move.
+
+When all items are no, the manuscript proceeds to the standard
+preflight sections above.

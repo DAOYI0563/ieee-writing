@@ -228,3 +228,308 @@ tested scope and a precise open condition.
 
 If any item fails, the manuscript fails the pass and is returned for revision
 before the standard anti-template and preflight checks.
+
+
+## Defensive-writing taxonomy (D1–D14)
+
+The earlier "Over-defensiveness controls" section sets a discipline: do the
+fact-boundary test, keep at most one qualifier per paragraph, place material
+limitations in a single location, and run an edit-only pass. This section
+adds a detection layer. It names the recurring patterns that produce
+defensive prose in academic writing, the trigger signals that mark each
+pattern, and the action to take when the pattern is found.
+
+The taxonomy is detection, not judgment. A pattern is removed only when it
+is not a necessary scientific caveat. A pattern that names a real evidence
+boundary stays, regardless of which D-class it falls into. The
+`static/core/ai-writing-risks.md` 24-item table and this D-table are
+orthogonal: the 24-item table targets empty, ornamental, or AI-flavored
+prose, while this table targets prose that anticipates, defends against, or
+apologizes to a reviewer. Some sentences fail both tables. Fix them once.
+
+### Necessity test (five questions)
+
+For every sentence that matches a D-pattern, ask in order:
+
+1. **Validity.** Would removing the sentence make the interpretation
+   materially misleading for a careful technical reader? If yes, keep it.
+2. **Evidence.** Does the sentence report a supported condition,
+   uncertainty, or limitation, with the condition named? If yes, keep it.
+3. **Reviewer simulation.** Is the sentence's main purpose to answer an
+   imagined criticism, pre-empt a reviewer objection, or perform caution?
+   If yes, remove it or replace it with a positive scope statement.
+4. **Positive reformulation.** Can the sentence be re-stated as what was
+   evaluated, observed, or out of scope, in technical terms? If yes,
+   rewrite.
+5. **Duplication.** Has the same caveat already appeared elsewhere? If yes,
+   consolidate to a single statement and remove the rest.
+
+Classify each case as `NECESSARY_CAVEAT`, `DEFENSIVE`, `MIXED`, or `CLEAN`.
+The classification drives the action below.
+
+### Severity
+
+- **Critical.** Apologetic, rebuttal-like, legalistic, or argumentative
+  prose. Strongly damages reviewer perception. Must be removed or
+  rewritten before submission.
+- **Major.** Repeated caveat, result excuse, omitted-experiment defense,
+  promotional adjective, or AI-style summary that adds no new
+  information. Must be removed or rewritten in the edit pass.
+- **Minor.** Local stylistic defensiveness, single-instance weak hedge, or
+  one redundant qualifier. Corrected in the same edit pass.
+
+Severity is a perception tag, not a quality score. The taxonomy never
+produces a single paper-level number, on purpose: a score invites an
+AI-detector reading that this skill refuses to make. The
+`static/core/ai-writing-risks.md` principle that no single word or
+sentence proves generation applies here as well.
+
+### Pattern catalogue
+
+The D-numbering is stable across this skill. New patterns must be added at
+the end without re-numbering the existing entries, so external references
+do not break.
+
+#### D1. Reviewer-facing prebuttal
+
+Triggers: `We emphasize that ...`, `It should be noted that ...`,
+`Importantly, we do not claim ...`, `To avoid misunderstanding ...`,
+`One might argue that ...`, `A potential concern is ...`.
+
+Action: state the technical fact directly. If the fact is not yet stated,
+state it; if it is already stated, delete the prebuttal.
+
+#### D2. Repeated non-claim disclaimers
+
+Triggers: `We do not claim that ...`, `This should not be interpreted as
+...`, `This does not establish ...`, `We make no claim regarding ...`,
+`This is not meant to suggest ...`.
+
+Action: state the supported claim positively, scope it once in a single
+phrase, and delete the disclaimer. If the claim is not actually supported,
+the claim is the problem, not the disclaimer; the editor returns the
+manuscript for evidence rather than rewriting the disclaimer.
+
+#### D3. Caveat stacking
+
+Triggers: more than one of `although`, `while`, `despite`, `within`,
+`only`, `may`, `might`, `potentially`, `to some extent`, `in some cases`,
+`under certain conditions` around a single claim.
+
+Action: keep the strongest supported wording, attach at most one qualifier
+to the mechanism interpretation, and move any remaining material
+limitation to the `Limitations` section. The fact-boundary test and the
+one-qualifier-per-paragraph rule in the earlier section apply directly.
+
+#### D4. Excusing imperfect results
+
+Triggers: `The lower score is likely due to ...`, `This degradation is
+expected because ...`, `The result remains encouraging despite ...`,
+`Given the difficulty of the setting ...`, `Although the gain is small
+...`, `It is worth pointing out that ...`.
+
+Action: report the result first, with the metric, comparator, and
+condition. Explain only when a diagnostic or a prior result supports the
+explanation. When the result does not change the central contribution,
+delete the explanation.
+
+#### D5. Justifying omitted experiments
+
+Triggers: `We did not include X because ...`, `X is unnecessary because
+...`, `Such a comparison would be unfair ...`, `We leave this out since
+...`, `Comparing against X is out of scope because ...`.
+
+Action: if the omission is material, state it once in `Limitations` with
+the condition that would change the claim. If the omission is not
+material, describe the protocol rather than arguing with an imagined
+reviewer. Do not preempt a comparison the manuscript does not need.
+
+#### D6. Fairness self-defense
+
+Triggers: `For a fair comparison ...`, `To ensure fairness ...`, `This
+provides a fair setting ...`, `We believe this is sufficient ...`,
+`This is the most reasonable comparison ...`.
+
+Action: describe the controlled variable directly. Replace `For a fair
+comparison, all methods use the same encoder` with `All methods use the
+same encoder`. The reader does not need to be told the comparison is
+fair; the controlled variable is the evidence of fairness.
+
+#### D7. Preliminary or limited-scope repetition
+
+Triggers: repeated use of `preliminary`, `initial`, `suggestive`,
+`exploratory`, `proof-of-concept`, `within-scope`, `indicative`,
+`small-scale`, `early-stage`. A single use tied to a named condition is a
+necessary caveat. Two or more uses in the same section is repetition.
+
+Action: keep the first use if it is tied to a named condition; replace the
+rest with the actual scope statement, for example `evaluated on three
+shifts` or `tested at the indoor 2.4 GHz setting`.
+
+#### D8. Legalistic disclaimer prose
+
+Triggers: long lists of things the paper should not be interpreted as
+claiming, often in a single sentence or paragraph.
+
+Action: convert each item into a short positive scope statement. If a
+disclaimer would still be required after conversion, the manuscript
+likely overclaims and the editor returns it for evidence rather than
+rewriting the disclaimer.
+
+#### D9. Irrelevant defensive disclosure
+
+Triggers: a paragraph that reports an exploratory failure, a procedural
+detour, or a debugging episode that does not change validity,
+reproducibility, or interpretation.
+
+Action: keep only details that matter scientifically. Move the rest to
+supplement, to a repository log, or remove it. The narrative rule
+`no work-report chronology` in the earlier workflow applies.
+
+#### D10. Promotional compensation
+
+Triggers: `strong`, `favorable`, `compelling`, `practical`, `reliable`,
+`safe`, `auditable`, `comprehensive`, `robust`, `promising`,
+`encouraging`, `convincing`, `competitive` when used as adjectives in
+place of a measurement, protocol fact, or named property.
+
+Action: replace the adjective with a measurement (`improves accuracy by
+2.6 points`), a protocol fact (`uses a single forward pass per query`),
+or a named property (`invariant to permutation of the input`). Keep the
+adjective only when it is the standard technical term for a defined
+property, for example `robust to 10% packet loss` with the loss model
+named nearby.
+
+#### D11. AI-style automatic summary sentences
+
+Triggers: `Together, these results demonstrate ...`, `Taken together,
+these findings ...`, `This provides a concrete foundation for ...`,
+`These results further validate ...`, `In summary, we have shown ...`,
+`Overall, the proposed method ...` when the sentence only repeats
+preceding measurements.
+
+Action: delete if redundant, or replace with the single specific
+inference justified by the displayed data. A summary sentence that names
+a non-trivial cross-result inference is allowed.
+
+#### D12. Evidence-boundary over-signaling
+
+Triggers: `The evidence supports X within the evaluated scope, but does
+not establish Y.`, `While we demonstrate X, we acknowledge that ...`,
+`This finding is consistent with X, but should not be read as Y.`
+
+Action: state the supported claim directly, for example `Under the
+evaluated setting, X.` Mention an untested generalization once in
+`Limitations` only if it materially changes the interpretation. Do not
+add an inline disclaimer that the body has already covered by stating
+the scope.
+
+#### D13. Absolute defensive claims
+
+Triggers: `Any adaptive method would fail ...`, `This guarantees ...`,
+`It is impossible ...`, `There is no need ...`, `No method can ...`,
+`Without our method, X always fails ...`.
+
+Action: state the exact empirical or theoretical condition that supports
+the absolute. When the design does not support an absolute, replace with
+the strongest narrower statement the evidence licenses. `stance.md`
+claim calibration is the reference: `demonstrate`, `guarantee`, and
+`outperform` each require an evidence path that matches the strength of
+the verb.
+
+#### D14. Contribution-by-relabeling language
+
+Triggers: introducing a new term for a standard operation, repeatedly
+defending novelty, `our method is not simply X applied to Y`, `unlike
+naive X, our method ...` without a technical delta.
+
+Action: describe the technical delta directly. If the delta is not
+present, the manuscript has a contribution problem, not a wording
+problem, and the editor returns the manuscript for evidence rather than
+rewriting the relabeling.
+
+### Pattern-to-necessary-caveat map
+
+Some patterns occasionally encode a real boundary. The following table
+records when a pattern is a `NECESSARY_CAVEAT` and when it is
+`DEFENSIVE`. Use this map together with the five-question test.
+
+| Pattern | Necessary caveat when | Defensive when |
+| --- | --- | --- |
+| D1 | The prebuttal introduces a non-standard term whose ambiguity could mislead a careful reader, and the prebuttal names the term. | The prebuttal announces importance or hedges without naming a term. |
+| D2 | The claim was over-stated in an earlier draft and the disclaimer is the only place that corrects it. | The disclaimer appears next to a normally-scoped claim. |
+| D3 | The two qualifiers name different conditions and the design requires both. | The qualifiers name the same condition, or one of them is generic. |
+| D4 | A diagnostic or prior result in the paper explains the trend. | The explanation is speculative or restates the result. |
+| D5 | The omitted experiment changes the central claim. | The omission is a secondary comparison or a sanity check. |
+| D6 | A reviewer has publicly challenged the protocol and the paper must respond in open review. | The protocol is standard and the control is visible from the experimental section. |
+| D7 | A specific scope condition is named and the result depends on it. | The label is repeated as a generic softening. |
+| D8 | The legal context requires a specific scope statement (for example, medical, privacy, safety). | The list is generic and the scope is already positive. |
+| D9 | The procedural detour changes reproducibility for a non-obvious reason. | The detour is a debugging episode. |
+| D10 | The adjective is a defined technical term, tied to a named property. | The adjective substitutes for a missing number. |
+| D11 | The summary names a non-trivial cross-result inference. | The summary restates the preceding measurements. |
+| D12 | The untested generalization materially changes the interpretation. | The untested generalization is named in `Limitations` already. |
+| D13 | A theorem or a controlled experiment supports the absolute. | The absolute is rhetorical. |
+| D14 | The new term has a precise technical definition in the paper. | The new term is a relabel of a standard operation. |
+
+### Vocabulary watch list for defensive patterns
+
+The following words and constructions are common in defensive prose.
+They are not banned; they are inspected. A pattern is a problem when it
+falls into a D-class without satisfying the necessary-caveat map.
+
+- D1 openers: `we emphasize`, `it should be noted`, `importantly`,
+  `notably`, `to this end`, `to avoid misunderstanding`, `a potential
+  concern`, `one might argue`.
+- D2 phrases: `we do not claim`, `this should not be interpreted as`,
+  `this does not establish`, `we make no claim`, `this is not meant to
+  suggest`.
+- D3 hedges: `although`, `while`, `despite`, `within`, `only`, `may`,
+  `might`, `potentially`, `to some extent`, `in some cases`, `under
+  certain conditions`.
+- D4 excuses: `the lower score is likely due to`, `this degradation is
+  expected`, `the result remains encouraging despite`, `given the
+  difficulty`, `although the gain is small`.
+- D5 omissions: `we did not include`, `is unnecessary`, `would be
+  unfair`, `we leave this out`, `is out of scope because`.
+- D6 fairness: `for a fair comparison`, `to ensure fairness`, `this
+  provides a fair setting`, `we believe this is sufficient`, `this is
+  the most reasonable comparison`.
+- D7 labels: `preliminary`, `initial`, `suggestive`, `exploratory`,
+  `proof-of-concept`, `within-scope`, `indicative`, `small-scale`,
+  `early-stage`.
+- D8 legalistic: long enumerations of `this paper does not`, `this
+  paper should not be read as`.
+- D10 adjectives: `strong`, `favorable`, `compelling`, `practical`,
+  `reliable`, `safe`, `auditable`, `comprehensive`, `robust`,
+  `promising`, `encouraging`, `convincing`, `competitive`.
+- D11 summaries: `together, these results`, `taken together`, `this
+  provides a concrete foundation for`, `these results further validate`,
+  `in summary, we have shown`, `overall, the proposed method`.
+- D13 absolutes: `any adaptive method would fail`, `this guarantees`,
+  `it is impossible`, `there is no need`, `no method can`.
+- D14 relabels: `our method is not simply`, `unlike naive`, `we go
+  beyond`, `we move past`.
+
+### Orthogonal relationship to other anti-AI rules
+
+This D-table is detection of a specific kind of failure: prose that
+anticipates, defends against, or apologizes to a reviewer. It is
+orthogonal to:
+
+- The 24-item `static/core/ai-writing-risks.md` table, which detects
+  empty, ornamental, or AI-flavored prose such as generic openers,
+  abstract-noun stacks, participial-clause chains, citation wallpaper,
+  fabricated references, and self-discrediting boilerplate. Some
+  sentences fail both; fix them once.
+- The earlier "Over-defensiveness controls" section in this file, which
+  sets the discipline (fact-boundary test, claim-tier policy, one
+  qualifier per paragraph, single location for material limitations,
+  edit-only pass). The D-table is the detection layer that the
+  discipline applies to.
+
+The D-table is also deliberately separate from any per-paper
+`defensiveness score`. A score invites a detector reading, which this
+skill refuses to make. Severity is a per-sentence tag, not a paper
+total. The audit pass in
+`static/fragments/prompts/anti-overdefensiveness.md` uses the tag, not
+a score, when reporting findings.

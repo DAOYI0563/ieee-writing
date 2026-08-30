@@ -60,3 +60,35 @@ If any of the five checks fails, the deliverable is returned as
 `FAIL — over-defensiveness` with the failing items named. The standard
 preflight and anti-template checks run only after the over-defensiveness
 checks pass.
+
+## Defensive-writing audit items
+
+When the deliverable includes an audit pass (Template D in
+`static/fragments/prompts/anti-overdefensiveness.md`), the
+`Technical checks` block must add the following three items to the
+five over-defensiveness items above. The seven items together form the
+full set of checks for a manuscript that has been both rewritten and
+audited.
+
+6. **Audit table coverage.** Confirm that the audit table contains one
+   row per D1–D14 match in the body, no more, no less. Confirm that
+   every row has all nine columns (Location, Original, Type, Severity,
+   Necessity, Why, Reaction, Action, Rewrite) filled. Confirm that no
+   row suggests strengthening a claim beyond the available evidence.
+7. **Severity tagging.** Confirm that every audit row carries a
+   severity of `Critical`, `Major`, or `Minor`, and that `Critical`
+   rows are listed first in the highest-priority removals. Confirm
+   that the paper-level patterns section does not include a numeric
+   defensiveness score; severity is per sentence, not per paper.
+8. **Decision-priority log.** If a section was processed by Template
+   E, confirm that the decision log stops at the first step that fully
+   removes the defensiveness, that every change in the revised
+   section is marked `[ADDED]`, `[REMOVED]`, or `[MOVED]`, and that no
+   claim has been strengthened beyond the available evidence. If
+   step 6 was reached, confirm that the section was returned to the
+   author for approval before rewriting.
+
+These three items run after the five over-defensiveness items and
+before the standard preflight in
+`references/preflight-checklist.md`. A failure on any of the eight
+items returns the deliverable as `FAIL — defensive-writing audit`.
